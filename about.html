@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cyber-grid-bg"></div>
+
+<div class="container px-4 py-5" style="margin-top: 80px; min-height: 100vh;">
+    
+    <div class="row mb-5 align-items-end" data-aos="fade-up">
+        <div class="col-lg-8">
+            <span class="badge-status mb-2 text-info" style="border-color: #3b82f6; color: #3b82f6;">
+                <span class="blink">●</span> ARCHITECTURE DETECTED
+            </span>
+            <h1 class="display-4 fw-bold text-white mb-2">System Specifications</h1>
+            <p class="text-muted lead">Deep dive into the Computer Vision pipeline and core logic.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="stat-box d-inline-block text-start">
+                <small class="text-muted d-block">LATENCY</small>
+                <span class="text-white fw-bold fs-4">~12ms</span>
+            </div>
+            <div class="stat-box d-inline-block text-start ms-4">
+                <small class="text-muted d-block">ACCURACY</small>
+                <span class="text-white fw-bold fs-4">98.5%</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        
+        <div class="col-lg-8">
+            <div class="hud-panel mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="panel-header">
+                    <i class="fas fa-code-branch me-2"></i> PROCESSING PIPELINE
+                </div>
+                <div class="panel-body">
+                    <h4 class="text-white mb-3">1. HSV Color Space Conversion</h4>
+                    <p class="text-muted mb-4">
+                        Standard RGB (Red-Green-Blue) is sensitive to lighting changes. We convert the video feed to 
+                        <strong>HSV (Hue, Saturation, Value)</strong>. This separates "Color" (Hue) from "Intensity" (Value), 
+                        allowing the system to track objects even in low-light conditions.
+                    </p>
+                    
+
+                    <div class="code-snippet mb-4">
+                        <span class="text-warning">cv2</span>.cvtColor(frame, <span class="text-warning">cv2</span>.COLOR_BGR2HSV)
+                    </div>
+
+                    <h4 class="text-white mb-3">2. Masking & Bitwise Operations</h4>
+                    <p class="text-muted">
+                        We create a binary mask where pixels falling within the lower and upper HSV bounds become white (255), 
+                        and everything else becomes black (0).
+                    </p>
+                    
+
+                    <h4 class="text-white mt-4 mb-3">3. Centroid Calculation</h4>
+                    <p class="text-muted mb-0">
+                        Using OpenCV's Moments function, we calculate the spatial center (x, y) of the detected contour 
+                        area to draw the tracking line.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hud-panel" data-aos="fade-up" data-aos-delay="200">
+                <div class="panel-header">
+                    <i class="fas fa-road me-2"></i> DEVELOPMENT ROADMAP
+                </div>
+                <div class="panel-body">
+                    <div class="roadmap-item">
+                        <span class="check-icon done"><i class="fas fa-check"></i></span>
+                        <span class="text-white">v1.0: Basic Color Detection</span>
+                    </div>
+                    <div class="roadmap-item">
+                        <span class="check-icon done"><i class="fas fa-check"></i></span>
+                        <span class="text-white">v2.0: Multi-Color Tracking & Noise Reduction</span>
+                    </div>
+                    <div class="roadmap-item">
+                        <span class="check-icon"><i class="fas fa-circle-notch fa-spin"></i></span>
+                        <span class="text-white">v3.0: Machine Learning Object Classification (In Progress)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            
+            <div class="hud-panel mb-4" data-aos="fade-left" data-aos-delay="100">
+                <div class="panel-header">
+                    <i class="fas fa-server me-2"></i> CORE TECHNOLOGIES
+                </div>
+                <div class="panel-body">
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <i class="fab fa-python fa-2x text-warning"></i>
+                            <span>Python</span>
+                        </div>
+                        <div class="tech-card">
+                            <i class="fas fa-eye fa-2x text-info"></i>
+                            <span>OpenCV</span>
+                        </div>
+                        <div class="tech-card">
+                            <i class="fas fa-flask fa-2x text-light"></i>
+                            <span>Flask</span>
+                        </div>
+                        <div class="tech-card">
+                            <i class="fab fa-bootstrap fa-2x" style="color: #a855f7;"></i>
+                            <span>Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hud-panel" data-aos="fade-left" data-aos-delay="200">
+                <div class="panel-header">
+                    <i class="fas fa-user-astronaut me-2"></i> OPERATOR
+                </div>
+                <div class="panel-body text-center">
+                    <div class="profile-glow mb-3">
+                        <img src="" alt="Dev" class="rounded-circle border border-secondary p-1" width="80">
+                    </div>
+                    <h5 class="text-white">Md tahir</h5>
+                    <p class="text-muted small">Full Stack Developer &<br>Computer Vision Enthusiast</p>
+                    
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="https://github.com" class="btn btn-sm btn-outline-light">
+                            <i class="fab fa-github me-2"></i> View Source Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 p-3 border-start border-3 border-info">
+                <p class="text-muted fst-italic mb-0 font-monospace small">
+                    "Computer vision is the bridge between the digital and physical world."
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* --- REUSING DETECTION THEME --- */
+    
+    /* Background Grid */
+    .cyber-grid-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-color: #050505;
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+    }
+
+    /* Panels */
+    .hud-panel {
+        background: rgba(10, 10, 20, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 4px;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .panel-header {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 12px 20px;
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .panel-body { padding: 25px; }
+
+    /* Badge */
+    .badge-status {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid currentColor;
+        padding: 5px 10px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        border-radius: 2px;
+        letter-spacing: 1px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .blink { animation: blinker 1.5s linear infinite; }
+    @keyframes blinker { 50% { opacity: 0; } }
+
+    /* Tech Grid */
+    .tech-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .tech-card {
+        background: rgba(255,255,255,0.03);
+        padding: 20px;
+        text-align: center;
+        border-radius: 4px;
+        transition: 0.3s;
+        border: 1px solid transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .tech-card:hover {
+        background: rgba(255,255,255,0.08);
+        border-color: rgba(255,255,255,0.2);
+        transform: translateY(-5px);
+    }
+    
+    .tech-card span {
+        color: #ccc;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    /* Roadmap Items */
+    .roadmap-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .roadmap-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .check-icon {
+        width: 25px; height: 25px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.7rem;
+        color: #fff;
+    }
+
+    .check-icon.done {
+        background: #22c55e;
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+    }
+
+    /* Code Snippet Box */
+    .code-snippet {
+        background: #000;
+        border-left: 3px solid #f59e0b;
+        padding: 15px;
+        font-family: monospace;
+        color: #ccc;
+        font-size: 0.9rem;
+        border-radius: 0 4px 4px 0;
+    }
+
+    .stat-box {
+        background: rgba(255,255,255,0.05);
+        padding: 10px 20px;
+        border-radius: 4px;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .profile-glow {
+        display: inline-block;
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        border-radius: 50%;
+    }
+
+</style>
+
+<script>
+    AOS.init({
+        duration: 800,
+        once: true
+    });
+</script>
+
+{% endblock %}

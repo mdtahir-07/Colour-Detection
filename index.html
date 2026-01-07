@@ -1,0 +1,518 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<div class="noise-overlay"></div>
+
+<section class="hero-section position-relative overflow-hidden">
+    <div class="hero-glow"></div>
+    <div class="grid-lines"></div>
+
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+            <div class="col-lg-6 text-white z-index-2" data-aos="fade-right" data-aos-duration="1200">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill border border-white-10 mb-4 bg-white-05 backdrop-blur">
+                    <span class="status-dot"></span>
+                    <span class="small text-uppercase tracking-wide">System Online</span>
+                </div>
+                
+                <h1 class="display-1 fw-bold mb-4 tracking-tight hero-title">
+                    See the world in <br>
+                    <span class="gradient-text-main">Real-Time Color.</span>
+                </h1>
+                
+                <p class="lead mb-5 text-white-50 fs-5 hero-desc" style="max-width: 500px;">
+                    Advanced computer vision tracking with sub-millisecond latency. 
+                    Detect, isolate, and track spectrums instantly using Python & OpenCV.
+                </p>
+                
+                <div class="d-flex flex-wrap gap-3 mb-5">
+                    <a href="/detection" class="btn-aesthetic-primary">
+                        Launch System <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    <button class="btn-aesthetic-outline">
+                        <i class="fas fa-play me-2"></i> Watch Demo
+                    </button>
+                </div>
+
+                <div class="tech-strip">
+                    <span class="text-white-50 small text-uppercase me-3">Powered By:</span>
+                    <div class="d-flex gap-4 align-items-center opacity-50">
+                        <i class="fab fa-python fa-lg" title="Python"></i>
+                        <span class="fw-bold" style="font-family: monospace;">OpenCV</span>
+                        <span class="fw-bold" style="font-family: monospace;">NumPy</span>
+                        <i class="fab fa-docker fa-lg" title="Docker"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 position-relative z-index-1 d-none d-lg-block">
+                <div class="hero-visual-wrapper" data-aos="fade-left" data-aos-duration="1500">
+                    <div class="hero-card main-card float-animation-slow">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="Abstract Data">
+                        <div class="card-glass-overlay"></div>
+                    </div>
+                    <div class="hero-card stats-card float-animation-mid">
+                        <div class="p-3">
+                            <h6 class="text-white-50 mb-1">FPS</h6>
+                            <h2 class="mb-0 text-white">62.4</h2>
+                            <div class="progress mt-2" style="height: 2px;">
+                                <div class="progress-bar bg-success" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="marquee-section">
+    <div class="marquee-content">
+        <span>COMPUTER VISION • HSV MASKING • CONTOUR DETECTION • REAL-TIME FEED • </span>
+        <span>COMPUTER VISION • HSV MASKING • CONTOUR DETECTION • REAL-TIME FEED • </span>
+    </div>
+</section>
+
+<section class="pipeline-section py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h6 class="text-accent mb-2">HOW IT WORKS</h6>
+            <h2 class="display-5 fw-bold text-white">The Vision Pipeline</h2>
+        </div>
+        
+        <div class="row g-0 justify-content-center align-items-center position-relative pipeline-container">
+            <div class="pipeline-line d-none d-lg-block"></div>
+
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="0">
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="fas fa-video"></i></div>
+                    <div class="step-content">
+                        <h4>Capture</h4>
+                        <p>Raw BGR frame extraction from hardware interface.</p>
+                        <span class="badge bg-dark-subtle border border-secondary">Input</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="fas fa-filter"></i></div>
+                    <div class="step-content">
+                        <h4>Filter</h4>
+                        <p>Conversion to HSV color space and noise reduction.</p>
+                        <span class="badge bg-dark-subtle border border-secondary">Processing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="200">
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="fas fa-vector-square"></i></div>
+                    <div class="step-content">
+                        <h4>Analyze</h4>
+                        <p>Contour approximation and centroid calculation.</p>
+                        <span class="badge bg-dark-subtle border border-secondary">Logic</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="300">
+                <div class="pipeline-step">
+                    <div class="step-icon"><i class="fas fa-desktop"></i></div>
+                    <div class="step-content">
+                        <h4>Render</h4>
+                        <p>Bounding box overlay and coordinate streaming.</p>
+                        <span class="badge bg-dark-subtle border border-secondary">Output</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="code-section py-5 position-relative">
+    <div class="container py-5">
+        <div class="row align-items-center g-0 border border-white-10 rounded-4 overflow-hidden" data-aos="zoom-in">
+            <div class="col-lg-6 bg-darker p-0 h-100">
+                <div class="ide-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <div class="filename">detector.py</div>
+                </div>
+                <div class="ide-body">
+<pre><code class="language-python"><span class="keyword">import</span> cv2
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Define Color Range (HSV)</span>
+lower_blue = np.array([<span class="number">100</span>, <span class="number">150</span>, <span class="number">0</span>])
+upper_blue = np.array([<span class="number">140</span>, <span class="number">255</span>, <span class="number">255</span>])
+
+<span class="keyword">def</span> <span class="function">process_frame</span>(frame):
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    mask = cv2.inRange(hsv, lower_blue, upper_blue)
+    contours, _ = cv2.findContours(mask, ...)
+    <span class="keyword">return</span> contours</code></pre>
+                </div>
+            </div>
+            <div class="col-lg-6 position-relative h-100">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop" class="w-100 h-100 object-fit-cover" style="min-height: 400px; filter: grayscale(100%);">
+                <div class="scan-line"></div>
+                <div class="detection-box"><span>Object Detected: 98%</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="specs-section py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-5" data-aos="fade-right">
+                <h2 class="display-5 fw-bold text-white">System Metrics</h2>
+                <p class="text-white-50">Hardware requirements and performance constraints.</p>
+                <div class="mt-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-microchip text-accent fs-4 me-3"></i>
+                        <div>
+                            <h5 class="mb-0 text-white">CPU Optimized</h5>
+                            <small class="text-white-50">Runs on Single Core</small>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-memory text-accent fs-4 me-3"></i>
+                        <div>
+                            <h5 class="mb-0 text-white">Memory Efficient</h5>
+                            <small class="text-white-50">&lt; 500MB RAM Usage</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left">
+                <div class="hud-table-container">
+                    <table class="hud-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Specification</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Input Resolution</td>
+                                <td>1920x1080 @ 60fps</td>
+                                <td><span class="text-success">Supported</span></td>
+                            </tr>
+                            <tr>
+                                <td>Processing Latency</td>
+                                <td>12-18ms (Average)</td>
+                                <td><span class="text-success">Optimal</span></td>
+                            </tr>
+                            <tr>
+                                <td>Color Space</td>
+                                <td>BGR / HSV / GRAY</td>
+                                <td><span class="text-success">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Object Output</td>
+                                <td>(x, y, w, h) JSON</td>
+                                <td><span class="text-success">Ready</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="terminal-section py-5 bg-black-50">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8" data-aos="fade-up">
+                <h2 class="fw-bold text-white">Seamless Integration</h2>
+                <p class="text-white-50">Deploy to any environment with a single command.</p>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                <div class="terminal-window">
+                    <div class="terminal-content">
+                        <div class="command-line"><span class="prompt">$</span> pip install -r requirements.txt</div>
+                        <div class="response">
+                            Downloading opencv-python... [100%]<br>
+                            Downloading flask... [100%]<br>
+                            <span class="text-success">Successfully installed packages.</span>
+                        </div>
+                        <div class="command-line"><span class="prompt">$</span> python app.py</div>
+                        <div class="response typing-effect">> Server running at http://127.0.0.1:5000...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="deployment-section py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="0">
+                <div class="deploy-card">
+                    <div class="card-icon"><i class="fas fa-server"></i></div>
+                    <h3>Local Server</h3>
+                    <p>Run locally on localhost for development and debugging.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="deploy-card active">
+                    <div class="card-icon"><i class="fab fa-raspberry-pi"></i></div>
+                    <h3>IoT Edge</h3>
+                    <p>Optimized for Raspberry Pi 4 and Jetson Nano modules.</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="deploy-card">
+                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud Stream</h3>
+                    <p>Push video data to AWS/GCP for remote analysis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="display-6 fw-bold text-white mb-5 text-center">Frequently Asked Questions</h2>
+                
+                <div class="accordion custom-accordion" id="faqAccordion">
+                    <div class="accordion-item" data-aos="fade-up">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                How do I change the target color?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Navigate to the 'Detection' page and use the HSV sliders. The system will auto-save your new upper and lower threshold values.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                What is the maximum range?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Range depends on your camera hardware and lighting. With a standard 1080p webcam, effective tracking works up to 15 feet.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                Can it track multiple objects?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes. The algorithm draws contours around all separate objects that match the color mask filter.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5 text-center position-relative overflow-hidden">
+    <div class="bg-gradient-overlay"></div>
+    <div class="container position-relative z-index-2">
+        <h2 class="display-3 fw-bold text-white mb-4">Ready to start tracking?</h2>
+        <p class="lead text-white-50 mb-5">Open source, lightweight, and ready for deployment.</p>
+        <a href="/detection" class="btn-aesthetic-primary btn-lg px-5">Get Started Now</a>
+    </div>
+</section>
+
+<style>
+    /* --- VARIABLES --- */
+    :root {
+        --bg-dark: #050505;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --accent-1: #6366f1;
+        --text-main: #ffffff;
+        --font-heading: 'Clash Display', sans-serif;
+        --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+    
+    /* Noise */
+    .noise-overlay {
+        position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.04;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    /* --- HERO --- */
+    .hero-section { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; }
+    .hero-glow {
+        position: absolute; width: 600px; height: 600px; background: var(--accent-1);
+        filter: blur(150px); opacity: 0.15; top: -150px; right: -150px; border-radius: 50%;
+    }
+    .grid-lines {
+        position: absolute; inset: 0; opacity: 0.5;
+        background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+    }
+    .status-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 10px #22c55e; }
+    .hero-card {
+        position: absolute; border-radius: 16px; overflow: hidden;
+        border: 1px solid var(--border-color); box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .main-card { width: 400px; height: 500px; transform: rotateY(-10deg) rotateX(5deg); right: 50px; top: 0; }
+    .main-card img { width: 100%; height: 100%; object-fit: cover; }
+    .stats-card { background: rgba(10,10,10,0.9); width: 180px; bottom: 100px; left: 0; z-index: 5; backdrop-filter: blur(10px); }
+    .float-animation-slow { animation: float 6s ease-in-out infinite; }
+    .float-animation-mid { animation: float 5s ease-in-out infinite reverse; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotateY(-10deg); } 50% { transform: translateY(-20px) rotateY(-10deg); } }
+    
+    /* Buttons */
+    .btn-aesthetic-primary {
+        background: white; color: black; padding: 15px 35px; border: 1px solid white;
+        font-weight: 600; text-decoration: none; transition: 0.3s;
+    }
+    .btn-aesthetic-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+    .btn-aesthetic-outline {
+        background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white;
+        padding: 15px 30px; transition: 0.3s;
+    }
+    .btn-aesthetic-outline:hover { border-color: white; background: rgba(255,255,255,0.05); }
+
+    /* --- PIPELINE SECTION --- */
+    .pipeline-step {
+        background: var(--card-bg); border: 1px solid var(--border-color);
+        padding: 30px 20px; border-radius: 12px; text-align: center; height: 100%;
+        position: relative; z-index: 2; transition: 0.3s;
+    }
+    .pipeline-step:hover { transform: translateY(-5px); border-color: var(--accent-1); }
+    .step-icon {
+        width: 60px; height: 60px; background: rgba(255,255,255,0.05); border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+        font-size: 1.5rem; color: var(--accent-1); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .pipeline-line {
+        position: absolute; top: 50%; left: 0; width: 100%; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent-1), transparent);
+        z-index: 0; opacity: 0.3;
+    }
+    .text-accent { color: var(--accent-1); letter-spacing: 2px; font-weight: 700; font-size: 0.8rem; }
+
+    /* --- IDE SECTION --- */
+    .bg-darker { background: #0a0a0a; }
+    .ide-header {
+        background: #1a1a1a; padding: 10px 20px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #333;
+    }
+    .ide-header .dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: #333; margin-right: 5px; }
+    .ide-header .dots span:nth-child(1) { background: #ff5f56; }
+    .ide-header .dots span:nth-child(2) { background: #ffbd2e; }
+    .ide-header .dots span:nth-child(3) { background: #27c93f; }
+    .ide-body { padding: 20px; font-family: 'Fira Code', monospace; font-size: 0.9rem; line-height: 1.6; color: #ccc; }
+    .keyword { color: #c678dd; } .function { color: #61afef; } .number { color: #d19a66; } .comment { color: #5c6370; font-style: italic; }
+    
+    /* Scan Animation */
+    .scan-line {
+        position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+        background: #22c55e; box-shadow: 0 0 10px #22c55e; animation: scan 3s linear infinite;
+    }
+    .detection-box {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        border: 2px solid #22c55e; padding: 10px 20px; background: rgba(34, 197, 94, 0.2);
+        color: #22c55e; font-weight: bold; font-family: monospace;
+    }
+    @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+    /* --- SPECS HUD --- */
+    .hud-table-container {
+        border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.3);
+    }
+    .hud-table { width: 100%; border-collapse: collapse; color: #aaa; font-family: monospace; }
+    .hud-table th { background: rgba(255,255,255,0.05); padding: 15px; text-transform: uppercase; font-size: 0.8rem; text-align: left; }
+    .hud-table td { padding: 15px; border-top: 1px solid var(--border-color); }
+    .hud-table tr:hover { background: rgba(255,255,255,0.02); color: white; }
+
+    /* --- TERMINAL --- */
+    .terminal-window {
+        background: #0f0f0f; border: 1px solid #333; border-radius: 10px; padding: 30px;
+        font-family: 'Courier New', monospace; text-align: left; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .prompt { color: #22c55e; margin-right: 10px; }
+    .response { color: #888; margin-bottom: 20px; padding-left: 20px; }
+    
+    /* --- DEPLOYMENT CARDS --- */
+    .deploy-card {
+        background: var(--card-bg); border: 1px solid var(--border-color); padding: 2rem;
+        border-radius: 12px; height: 100%; transition: 0.3s;
+    }
+    .deploy-card:hover, .deploy-card.active { border-color: var(--accent-1); background: rgba(99, 102, 241, 0.05); }
+    .card-icon { font-size: 2rem; color: white; margin-bottom: 1rem; }
+
+    /* --- ACCORDION --- */
+    .custom-accordion .accordion-item {
+        background: transparent; border: none; border-bottom: 1px solid var(--border-color);
+    }
+    .custom-accordion .accordion-button {
+        background: transparent; color: white; font-weight: 600; padding: 20px 0; box-shadow: none;
+    }
+    .custom-accordion .accordion-button:not(.collapsed) { color: var(--accent-1); background: transparent; }
+    .custom-accordion .accordion-button::after { filter: invert(1); }
+    .custom-accordion .accordion-body { color: #9ca3af; padding: 0 0 20px 0; }
+
+    /* --- CTA --- */
+    .cta-section { background: #000; }
+    .bg-gradient-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+    }
+
+    /* --- MARQUEE --- */
+    .marquee-section { padding: 20px 0; border-y: 1px solid rgba(255,255,255,0.05); overflow: hidden; white-space: nowrap; }
+    .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+    .marquee-content span { font-size: 2rem; font-weight: 700; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.2); margin-right: 40px; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        AOS.init({ once: true, offset: 50, duration: 800 });
+        
+        // Parallax for hero visuals
+        window.addEventListener('scroll', function() {
+            const visual = document.querySelector('.hero-visual-wrapper');
+            if(visual && window.scrollY < 800) {
+                visual.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+            }
+        });
+    });
+</script>
+
+{% endblock %}

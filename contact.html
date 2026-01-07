@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cyber-grid-bg"></div>
+
+<div class="container px-4 py-5" style="margin-top: 80px; min-height: 100vh;">
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-10 text-center mb-5" data-aos="fade-up">
+            <span class="badge-status mb-3">
+                <span class="blink">●</span> CHANNEL OPEN
+            </span>
+            <h1 class="display-3 fw-bold text-white">Establish Connection</h1>
+            <p class="text-muted lead">Send encrypted data packets to the development team.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center g-5">
+        
+        <div class="col-lg-4" data-aos="fade-right">
+            
+            <div class="hud-panel h-100">
+                <div class="panel-header">
+                    <i class="fas fa-satellite-dish me-2"></i> SIGNAL ORIGIN
+                </div>
+                <div class="panel-body d-flex flex-column gap-4">
+                    
+                    <div class="contact-item">
+                        <div class="icon-box gradient-1">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block font-monospace">DIGITAL UPLINK</small>
+                            <span class="text-white">contact@color.ai</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon-box gradient-2">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block font-monospace">VOICE LINE</small>
+                            <span class="text-white">+1 (555) 808-909</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon-box gradient-3">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <small class="text-muted d-block font-monospace">PHYSICAL BASE</small>
+                            <span class="text-white">San Francisco, Sector 7</span>
+                        </div>
+                    </div>
+
+                    <div class="map-container mt-auto">
+                        <div class="map-overlay">
+                            <span>GEOLOCATION: LOCKED</span>
+                        </div>
+                         
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop" class="map-bg" alt="Global Network">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+            <div class="hud-panel">
+                <div class="panel-header">
+                    <i class="fas fa-edit me-2"></i> TRANSMISSION FORM
+                </div>
+                <div class="panel-body">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="cyber-label">OPERATIVE ID</label>
+                                <input type="text" class="cyber-input form-control" placeholder="John Doe" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="cyber-label">COMMS FREQUENCY (EMAIL)</label>
+                                <input type="email" class="cyber-input form-control" placeholder="agent@email.com" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="cyber-label">SUBJECT</label>
+                                <select class="cyber-input form-control form-select">
+                                    <option>General Inquiry</option>
+                                    <option>Bug Report</option>
+                                    <option>API Access Request</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="cyber-label">ENCRYPTED MESSAGE</label>
+                                <textarea class="cyber-input form-control" rows="5" placeholder="Enter transmission data..." required></textarea>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="cyber-btn w-100">
+                                    <span class="btn-content">
+                                        <i class="fas fa-paper-plane me-2"></i> INITIALIZE UPLOAD
+                                    </span>
+                                    <div class="btn-glitch"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="panel-footer p-3 border-top border-secondary bg-darker">
+                    <span class="text-success font-monospace small">> READY TO SEND...</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    /* --- SHARED BACKGROUND --- */
+    .cyber-grid-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-color: #050505;
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+    }
+
+    /* --- PANELS --- */
+    .hud-panel {
+        background: rgba(10, 10, 20, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .panel-header {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px 25px;
+        font-family: var(--font-heading);
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 0.9rem;
+    }
+
+    .panel-body { padding: 30px; }
+    .bg-darker { background: rgba(0,0,0,0.3); }
+
+    /* --- CONTACT ITEMS --- */
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+    .contact-item:hover {
+        background: rgba(255,255,255,0.05);
+    }
+
+    .icon-box {
+        width: 45px; height: 45px;
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+    }
+    .gradient-1 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+    .gradient-2 { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .gradient-3 { background: linear-gradient(135deg, #ec4899, #be185d); }
+
+    /* --- MAP --- */
+    .map-container {
+        position: relative;
+        height: 150px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.2);
+        margin-top: 20px;
+    }
+    .map-bg {
+        width: 100%; height: 100%; object-fit: cover;
+        opacity: 0.6;
+        filter: hue-rotate(190deg) contrast(1.2);
+    }
+    .map-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(0,0,0,0.4);
+    }
+    .map-overlay span {
+        border: 1px solid #6366f1;
+        padding: 5px 15px;
+        color: #fff;
+        font-family: monospace;
+        background: rgba(99, 102, 241, 0.2);
+        backdrop-filter: blur(5px);
+    }
+
+    /* --- CYBER FORM --- */
+    .cyber-label {
+        color: #888;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        font-family: monospace;
+    }
+
+    .cyber-input {
+        background: rgba(255,255,255,0.03) !important;
+        border: 1px solid rgba(255,255,255,0.1);
+        color: white !important;
+        border-radius: 2px;
+        padding: 12px;
+        font-family: var(--font-body);
+        transition: all 0.3s ease;
+    }
+
+    .cyber-input:focus {
+        background: rgba(255,255,255,0.05) !important;
+        border-color: #6366f1;
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Form Select override */
+    select.cyber-input option {
+        background-color: #111;
+        color: white;
+    }
+
+    /* --- CYBER BUTTON --- */
+    .cyber-btn {
+        background: #fff;
+        color: #000;
+        border: none;
+        padding: 15px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .cyber-btn:hover {
+        background: #6366f1;
+        color: white;
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+
+    /* --- BADGE --- */
+    .badge-status {
+        background: rgba(34, 197, 94, 0.1);
+        color: #22c55e;
+        border: 1px solid #22c55e;
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        border-radius: 50px;
+        letter-spacing: 1px;
+    }
+    .blink { animation: blinker 1.5s linear infinite; }
+    @keyframes blinker { 50% { opacity: 0; } }
+
+</style>
+
+<script>
+    AOS.init({ duration: 800, once: true });
+</script>
+
+{% endblock %}

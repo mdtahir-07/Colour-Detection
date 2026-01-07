@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cyber-grid-bg"></div>
+
+<div class="container-fluid px-4 py-5" style="margin-top: 60px; min-height: 100vh;">
+    
+    <div class="row mb-4 align-items-end">
+        <div class="col-md-8">
+            <span class="badge-status mb-2"><span class="blink">●</span> SIGNAL ESTABLISHED</span>
+            <h1 class="display-5 fw-bold text-white mb-0">Live Tracking Interface</h1>
+            <p class="text-muted mb-0">Real-time HSV spectrum analysis and centroid tracking.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <div class="time-display" id="clock">00:00:00</div>
+        </div>
+    </div>
+
+    <div class="row g-4 h-100">
+        
+        <div class="col-lg-3">
+            <div class="d-flex flex-column gap-4 h-100">
+                
+                <div class="hud-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-power-off me-2"></i> SYSTEM CONTROL
+                    </div>
+                    <div class="panel-body">
+                        <div class="d-grid gap-3">
+                            <button id="startBtn" class="cyber-btn success">
+                                <i class="fas fa-play me-2"></i> INITIALIZE
+                            </button>
+                            <button id="stopBtn" class="cyber-btn danger">
+                                <i class="fas fa-stop me-2"></i> TERMINATE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-panel flex-grow-1">
+                    <div class="panel-header">
+                        <i class="fas fa-sliders-h me-2"></i> SPECTRUM FILTERS
+                    </div>
+                    <div class="panel-body">
+                        <p class="small text-muted mb-4">Active wavelengths:</p>
+                        
+                        <div class="control-group">
+                            <label class="toggle-row">
+                                <span class="color-label"><span class="dot" style="background:#3b82f6"></span> Blue</span>
+                                <input type="checkbox" class="color-toggle" id="blueToggle" checked data-color="blue">
+                                <span class="slider"></span>
+                            </label>
+
+                            <label class="toggle-row">
+                                <span class="color-label"><span class="dot" style="background:#22c55e"></span> Green</span>
+                                <input type="checkbox" class="color-toggle" id="greenToggle" checked data-color="green">
+                                <span class="slider"></span>
+                            </label>
+
+                            <label class="toggle-row">
+                                <span class="color-label"><span class="dot" style="background:#ef4444"></span> Red</span>
+                                <input type="checkbox" class="color-toggle" id="redToggle" checked data-color="red">
+                                <span class="slider"></span>
+                            </label>
+
+                            <label class="toggle-row">
+                                <span class="color-label"><span class="dot" style="background:#eab308"></span> Yellow</span>
+                                <input type="checkbox" class="color-toggle" id="yellowToggle" checked data-color="yellow">
+                                <span class="slider"></span>
+                            </label>
+
+                             <label class="toggle-row">
+                                <span class="color-label"><span class="dot" style="background:#a855f7"></span> Purple</span>
+                                <input type="checkbox" class="color-toggle" id="purpleToggle" checked data-color="purple">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="video-frame-wrapper">
+                <div class="corner tl"></div>
+                <div class="corner tr"></div>
+                <div class="corner bl"></div>
+                <div class="corner br"></div>
+                <div class="scan-line"></div>
+                
+                <img id="videoFeed" src="{{ url_for('video_feed') }}" class="live-feed-img" alt="Camera Offline">
+                
+                <div class="feed-overlay-top">
+                    <span>CAM_01 [LIVE]</span>
+                    <span>HSV_MODE_ACTIVE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="d-flex flex-column gap-4 h-100">
+                
+                <div class="hud-panel">
+                    <div class="panel-header">
+                        <i class="fas fa-crosshairs me-2"></i> TARGET LOCK
+                    </div>
+                    <div class="panel-body text-center">
+                        <div class="reference-box">
+                            
+                            <div class="target-reticle"></div>
+                        </div>
+                        <div class="row mt-3 text-center">
+                            <div class="col-6 border-end border-secondary">
+                                <small class="text-muted d-block">X-COORD</small>
+                                <span class="text-info font-monospace">--</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Y-COORD</small>
+                                <span class="text-info font-monospace">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-panel flex-grow-1">
+                    <div class="panel-header">
+                        <i class="fas fa-terminal me-2"></i> SYSTEM LOGS
+                    </div>
+                    <div class="panel-body terminal-body" id="terminal">
+                        <div class="log-line"><span class="text-success">[OK]</span> Interface loaded.</div>
+                        <div class="log-line"><span class="text-warning">[WAIT]</span> Connecting to backend...</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* --- THEME OVERRIDES --- */
+    .cyber-grid-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-color: #050505;
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+    }
+
+    /* --- PANELS --- */
+    .hud-panel {
+        background: rgba(10, 10, 20, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .panel-header {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 12px 20px;
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .panel-body { padding: 20px; }
+
+    /* --- VIDEO FRAME --- */
+    .video-frame-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 500px;
+        background: black;
+        border: 1px solid rgba(255,255,255,0.1);
+        overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+    }
+
+    .live-feed-img {
+        width: 100%; height: 100%; object-fit: cover; opacity: 0.9;
+    }
+
+    /* Corners & Scanline */
+    .corner {
+        position: absolute; width: 20px; height: 20px;
+        border-color: #6366f1; transition: all 0.3s;
+    }
+    .tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; }
+    .tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; }
+    .bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; }
+    .br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    .scan-line {
+        position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+        background: rgba(99, 102, 241, 0.5);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.8);
+        animation: scan 3s linear infinite;
+        z-index: 5; pointer-events: none;
+    }
+
+    @keyframes scan {
+        0% { top: 0%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+    }
+
+    .feed-overlay-top {
+        position: absolute; top: 20px; left: 0; width: 100%;
+        padding: 0 40px; display: flex; justify-content: space-between;
+        color: rgba(255,255,255,0.7); font-family: monospace; font-size: 0.8rem; z-index: 6;
+    }
+
+    /* --- TOGGLES --- */
+    .toggle-row {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer;
+    }
+    .color-label { display: flex; align-items: center; gap: 10px; color: #ddd; font-family: var(--font-body); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 5px currentColor; }
+
+    /* Custom Switch */
+    .toggle-row input { display: none; }
+    .slider {
+        width: 40px; height: 20px; background: rgba(255,255,255,0.1);
+        border-radius: 20px; position: relative; transition: 0.3s;
+    }
+    .slider::before {
+        content: ''; position: absolute; width: 16px; height: 16px;
+        background: #888; border-radius: 50%; top: 2px; left: 2px; transition: 0.3s;
+    }
+    input:checked + .slider { background: rgba(99, 102, 241, 0.3); border: 1px solid #6366f1; }
+    input:checked + .slider::before { transform: translateX(20px); background: #fff; }
+
+    /* --- BUTTONS --- */
+    .cyber-btn {
+        background: transparent; color: white; border: 1px solid;
+        padding: 10px; font-family: monospace; font-weight: bold;
+        transition: 0.3s; text-transform: uppercase;
+    }
+    .cyber-btn.success { border-color: #22c55e; color: #22c55e; }
+    .cyber-btn.success:hover { background: #22c55e; color: black; box-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
+    
+    .cyber-btn.danger { border-color: #ef4444; color: #ef4444; }
+    .cyber-btn.danger:hover { background: #ef4444; color: white; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+
+    /* --- EXTRAS --- */
+    .badge-status {
+        background: rgba(34, 197, 94, 0.1); color: #22c55e; border: 1px solid #22c55e;
+        padding: 5px 10px; font-size: 0.7rem; font-weight: bold; border-radius: 2px; letter-spacing: 1px;
+    }
+    .blink { animation: blinker 1.5s linear infinite; }
+    @keyframes blinker { 50% { opacity: 0; } }
+
+    .time-display { font-family: monospace; font-size: 1.5rem; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+    .terminal-body {
+        font-family: monospace; font-size: 0.8rem; color: #aaa;
+        overflow-y: auto; max-height: 200px;
+    }
+    .log-line { margin-bottom: 5px; border-left: 2px solid transparent; padding-left: 5px; }
+    
+    .reference-box {
+        width: 100%; height: 150px; border: 1px dashed rgba(255,255,255,0.2);
+        display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .target-reticle {
+        width: 50px; height: 50px; border: 1px solid #6366f1; border-radius: 50%;
+        position: relative;
+    }
+    .target-reticle::after {
+        content: ''; position: absolute; top: 50%; left: 50%; width: 4px; height: 4px;
+        background: #6366f1; transform: translate(-50%,-50%);
+    }
+
+</style>
+
+<script>
+    // 1. Clock
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString('en-US', { hour12: false });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 2. Terminal Logger
+    function addLog(message, type="info") {
+        const terminal = document.getElementById('terminal');
+        const div = document.createElement('div');
+        div.className = 'log-line';
+        
+        let colorClass = 'text-info';
+        let prefix = '[INFO]';
+        
+        if(type === 'success') { colorClass = 'text-success'; prefix = '[OK]'; }
+        if(type === 'warn') { colorClass = 'text-warning'; prefix = '[WARN]'; }
+        if(type === 'error') { colorClass = 'text-danger'; prefix = '[ERR]'; }
+        
+        div.innerHTML = `<span class="${colorClass}">${prefix}</span> ${message}`;
+        terminal.appendChild(div);
+        terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    // 3. Functional Logic (Merged from your code)
+    document.addEventListener('DOMContentLoaded', function() {
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const colorToggles = document.querySelectorAll('.color-toggle');
+        
+        // Start
+        startBtn.addEventListener('click', function() {
+            addLog("Initializing detection sequence...", "warn");
+            fetch('/start_detection', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    addLog("Detection started successfully.", "success");
+                })
+                .catch(err => addLog("Failed to start detection.", "error"));
+        });
+        
+        // Stop
+        stopBtn.addEventListener('click', function() {
+            addLog("Terminating detection sequence...", "warn");
+            fetch('/stop_detection', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    addLog("Detection stopped.", "info");
+                });
+        });
+        
+        // Colors
+        colorToggles.forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const colorName = this.dataset.color.toUpperCase();
+                const status = this.checked ? "ENABLED" : "DISABLED";
+                addLog(`Filter ${colorName}: ${status}`, "info");
+
+                const colorData = {};
+                colorToggles.forEach(t => {
+                    colorData[t.dataset.color] = t.checked;
+                });
+                
+                fetch('/update_colors', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(colorData)
+                });
+            });
+        });
+    });
+</script>
+
+{% endblock %}
